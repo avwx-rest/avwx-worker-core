@@ -24,5 +24,9 @@ class Mailer(Protocol):
     """
 
     async def send(self, message: Message) -> None:
-        """Deliver a message, raising `EmailError` when an attempted send fails."""
+        """Deliver a message, raising `EmailError` when an attempted send fails.
+
+        `InactiveRecipientError`, a subclass, means the provider refused a recipient as inactive,
+        so retrying the same message will not help.
+        """
         ...
